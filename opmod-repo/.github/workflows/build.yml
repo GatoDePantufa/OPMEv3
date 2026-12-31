@@ -1,0 +1,60 @@
+name: Compilar OP Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-1-20-1:
+    name: Compilar 1.20.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar com Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Rodar build
+        working-directory: 1.20.1
+        run: gradle build --stacktrace
+
+      - name: Enviar o .jar como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: opmod-1.20.1
+          path: 1.20.1/build/libs/opmod-2.0.0.jar
+
+  build-1-21-11:
+    name: Compilar 1.21.11
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar com Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+
+      - name: Rodar build
+        working-directory: 1.21.11
+        run: gradle build --stacktrace
+
+      - name: Enviar o .jar como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: opmod-1.21.11
+          path: 1.21.11/build/libs/opmod-3.0.0.jar
