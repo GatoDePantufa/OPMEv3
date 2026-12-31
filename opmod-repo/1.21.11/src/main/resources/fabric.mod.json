@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opmod",
+  "version": "3.0.0",
+  "name": "OP Mod",
+  "description": "Vira operador pelo /opme (com senha), mais /opmod grant|revoke|kick|list|status. Usa a lista de operadores vanilla, mesma potencia do /op.",
+  "authors": ["CoArena"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.opmod.OpMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
